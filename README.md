@@ -11,6 +11,7 @@ Genta Indra Winata<sup>2</sup>, Anirban Das<sup>2</sup>, Soheil Feizi<sup>1</sup
 
 <sup>1</sup>University of Maryland &nbsp;&nbsp; <sup>2</sup>AI Foundations, Capital One
 
+[![arXiv](https://img.shields.io/badge/arXiv-2609.31619-b31b1b.svg)](https://arxiv.org/abs/2609.31619)
 [![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-ConfSFT-yellow)](https://huggingface.co/collections/sudoparsa/confsft-6acfb5535250e9c07ae0727d)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -50,7 +51,7 @@ The next round samples from the updated policy. At inference the model is decode
 
 ## Results
 
-Average accuracy and token reduction over AIME 2025, GSM8K, GPQA-Diamond, LiveCodeBench and HumanEval (16 samples per problem). See the paper for per-benchmark results and comparisons with DEER, length-penalty RL and On-Policy SFT.
+Average accuracy and token reduction over AIME 2025, GSM8K, GPQA-Diamond, LiveCodeBench and HumanEval (16 samples per problem). See the [paper](https://arxiv.org/abs/2609.31619) for per-benchmark results and comparisons with DEER, length-penalty RL and On-Policy SFT.
 
 | Model | Base Acc. | ConfSFT Acc. | Token reduction |
 |---|:---:|:---:|:---:|
@@ -211,7 +212,8 @@ If you find this work useful, please cite:
   title     = {Learning to Stop without Learning to Stop: Self-Supervised Confidence Training Improves Reasoning Efficiency},
   author    = {Hosseini, Parsa and Tigalappanavara, Akasha and Nawathe, Sumit and Fan, Chenrui and Basu, Sourya and Winata, Genta Indra and Das, Anirban and Feizi, Soheil and Chitsazan, Nima},
   booktitle = {The Fifteenth International Conference on Learning Representations},
-  year      = {2027}
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.31619}
 }
 ```
 
