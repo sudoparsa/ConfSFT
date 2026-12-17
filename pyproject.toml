@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "confsft"
+version = "1.0.0"
+description = "ConfSFT: self-supervised confidence training for efficient reasoning (ICLR 2027)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.1.0",
+  "transformers>=5.8.0",
+  "accelerate>=1.0.0",
+  "datasets>=2.18.0",
+  "pandas>=2.0.0",
+  "numpy>=1.24.0",
+  "matplotlib>=3.7.0",
+  "tqdm>=4.66.0",
+  "huggingface_hub>=0.23.0",
+]
+
+[project.optional-dependencies]
+lora = ["peft>=0.13.0"]
+vllm = ["vllm"]
+wandb = ["wandb"]
+
+[project.urls]
+Models = "https://huggingface.co/collections/sudoparsa/confsft-6acfb5535250e9c07ae0727d"
+Repository = "https://github.com/sudoparsa/ConfSFT"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["confsft*"]

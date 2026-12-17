@@ -1,0 +1,68 @@
+{
+  "model_name_or_path": "google/gemma-4-E2B-it",
+  "torch_dtype": "bfloat16",
+  "attn_implementation": "eager",
+  "use_lora": false,
+  "load_in_4bit": false,
+
+  "train_dataset_name": "data/aime/AIME_Dataset_1983_2024.csv",
+  "train_split": "train",
+  "max_train_samples": 100000,
+  "train_min_year": 2000,
+  "train_max_year": 2023,
+
+  "eval_dataset_name": "data/aime/aime_2024_problems.parquet",
+  "eval_split": "train",
+  "max_eval_samples": 100000,
+
+  "data_seed": 42,
+
+  "num_rollouts": 8,
+  "eval_num_rollouts": 16,
+  "max_new_tokens": 16384,
+  "max_trial_answer_tokens": 16,
+  "train_generation_batch_size": 8,
+  "eval_generation_batch_size": 8,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "use_vllm": false,
+
+  "output_dir": "outputs/gemma4-e2b-fixed128",
+  "num_epochs": 8,
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "learning_rate": 1e-6,
+  "warmup_ratio": 0.03,
+  "max_length": 16384,
+  "logging_steps": 1,
+  "report_to": "none",
+  "resume": true,
+
+  "group_curriculum": true,
+  "num_groups": 87,
+  "max_train_groups": 4,
+  "group_shuffle_seed": 42,
+
+  "sft_passes_per_rollout": 1,
+  "train_sft_supervision": "per_wait_prefix",
+  "train_stop_at_first_wait": false,
+  "train_wait_coverage_fraction": 1.0,
+  "max_supervised_waits_per_rollout": 32,
+  "max_supervised_waits_even": true,
+  "anchor_regex": "\\bWait\\b",
+  "anchor_every_n_tokens": 128,
+  "anchor_tokenizer": "google/gemma-4-E2B-it",
+  "think_end_marker": "<channel|>",
+  "keep_special_tokens": true,
+
+  "bucket_scheme": "percent_50",
+  "drop_upfront_confidence_instruction": true,
+  "confidence_source": "trial_prob",
+  "shuffle_buckets": false,
+
+  "compute_train_wait_calibration": false,
+  "compute_val_wait_calibration": false,
+
+  "save_final_checkpoint": false
+}
